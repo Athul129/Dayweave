@@ -122,7 +122,7 @@ export default function DayweaveShell({
         {beforeMobileNav}
         {mobileNavOpen && <div className={`mobile-nav-wrap ${mobileNavHasMoreRight ? "has-more-right" : ""}`}>
           <nav ref={mobileNavRef} id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          <button className={activeSection === "today" ? "active" : ""} onCli ck={() => navigateFromMobile(onNavigateToday)}><LayoutDashboard size={16} /> Today{todayCount !== undefined && <span>{todayCount}</span>}</button>
+          <button className={activeSection === "today" ? "active" : ""} onClick={() => navigateFromMobile(onNavigateToday)}><LayoutDashboard size={16} /> Today{todayCount !== undefined && <span>{todayCount}</span>}</button>
           <button className={activeSection === "week" ? "active" : ""} onClick={() => navigateFromMobile(onNavigateWeek)}><CalendarDays size={16} /> This week</button>
           <button className={activeSection === "notes" ? "active" : ""} onClick={() => navigateFromMobile(onNavigateNotes)}><Inbox size={16} /> Loose notes{notesCount !== undefined && <span>{notesCount}</span>}</button>
           <button className={activeSection === "focus-history" ? "active" : ""} onClick={() => navigateFromMobile(onNavigateFocusHistory)}><Timer size={16} /> Focus History</button>
