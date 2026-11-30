@@ -8,6 +8,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import Home from "./pages/Home";
+import ResetPasswordScreen from "./components/ResetPasswordScreen";
 
 function Router() {
   return <Switch>
@@ -21,9 +22,11 @@ function Router() {
 }
 
 function AuthGate() {
-  const { configured, loading, user } = useAuth();
+  const { configured, loading, user, recoveryMode } = useAuth();
   if (!configured) return <Router />;
   if (loading) return <main className="auth-loading" aria-live="polite"><div className="auth-brand"><div className="auth-brand-mark"><img src="/images/dayweave-mark.webp" alt="" /></div><strong>dayweave</strong></div><p>Finding your way back...</p></main>;
+  if (window.location.pathname === "/reset-password") return <ResetPasswordScreen />;
+  if (recoveryMode) return <ResetPasswordScreen />;
   if (!user) return <AuthScreen />;
   return <Router />;
 }
